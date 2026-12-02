@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pimp my PC · Soméan Yoyotte</title>
+<title>Pimp my PC portfolio de Soméan</title>
 <meta name="description" content="Windows transformé en macOS en 2021, puis AirPulse et un AirDrop maison, conçus et testés par moi, codés avec l'IA Claude.">
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="style.css?v=20">
 <link rel="stylesheet" href="extras.css?v=6">
 <style>
   .roles { display: grid; grid-template-columns: 3fr 2fr; gap: 0; margin: 22px 0 6px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -13,16 +13,13 @@
   .roles > div + div { padding-left: 22px; margin-left: 22px; border-left: 1px solid var(--line); }
   .roles h4 { margin: 0 0 6px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
   .roles p { margin: 0; font-size: 16px; }
-  .page .skills { margin: 18px 0 0 !important; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
-  .skills-tags { margin-top: 8px; }
-  .skills-tags li { color: var(--fg); font-size: 13px; }
   @media (max-width: 560px) { .roles { grid-template-columns: 1fr; } .roles > div + div { padding-left: 0; margin-left: 0; border-left: 0; border-top: 1px solid var(--line); } }
 </style>
 </head>
 <body class="page">
 <main class="wrap narrow">
-  <a class="back" href="index.html">← Tous les projets</a>
-  <p class="kicker">Projets perso · 2021 – 2026 · En cours</p>
+  <a class="back" href="index.html" aria-label="Retour aux projets" title="Tous les projets">←</a>
+  <p class="kicker">Projets perso de 2021 à 2026, en cours</p>
   <h1>Pimp my PC</h1>
   <p class="lead">J'ai toujours aimé customiser : changer l'apparence de mon PC, lui ajouter ce qui lui manque, le rendre vraiment à moi. Cette page regroupe tout ça, de mes premiers bricolages en 2021 à mes projets d'aujourd'hui.</p>
 
@@ -39,7 +36,7 @@
 
   <h2>Windows transformé en macOS</h2>
   <p>Ma mère avait un Mac, moi un PC, et j'étais un peu jaloux. Je lui en ai demandé un, elle a refusé. Alors j'ai reproduit l'interface du Mac sur mon PC avec Rainmeter, un dock et d'autres outils de personnalisation, à coups de tutos, à l'ancienne.</p>
-  <p><a class="tl-link" href="https://youtu.be/aGqY4Z3S7-4" target="_blank" rel="noopener">→ Voir la démo</a></p>
+  <p><a class="tl-link" href="https://youtu.be/aGqY4Z3S7-4" target="_blank" rel="noopener">Voir la démo</a></p>
 
   <h2>AirPulse</h2>
   <p>Sur mon PC, je regardais mes films sans profiter de mes AirPods : pas de réduction de bruit, pas d'audio spatial. Aucune appli ni aucun projet GitHub ne le permettait vraiment, alors j'ai décidé de concevoir la mienne.</p>
@@ -48,8 +45,6 @@
     <div><h4>Mon rôle</h4><p>L'idée, la liste des fonctions, le design de chaque fenêtre, les tests avec mes AirPods et les bugs à corriger.</p></div>
     <div><h4>Rôle de l'IA</h4><p>L'écriture du code (C#, .NET, WPF), en suivant mes consignes.</p></div>
   </div>
-  <p class="skills">Compétences mobilisées</p>
-  <ul class="tags skills-tags"><li>Cahier des charges</li><li>Design d'interface</li><li>Tests</li><li>Diagnostic de bugs</li><li>Bluetooth LE</li></ul>
   <p style="margin-top:22px">Captures en mode démonstration.</p>
   <div class="gallery" style="align-items:end;margin-top:14px">
     <figure><img src="images/pimp-airpulse-panneau.png" alt="Panneau AirPulse : batteries gauche, droite et boîtier, modes d'écoute, conversation et audio spatial" loading="lazy"><figcaption>Le panneau, depuis l'icône de la zone de notification.</figcaption></figure>
@@ -66,8 +61,6 @@
     <div><h4>Mon rôle</h4><p>L'idée, le choix de passer par le Wi-Fi et les Raccourcis, le design des deux fenêtres (j'ai fourni les icônes), les tests sur le PC, l'iPhone et l'iPad, et les bugs à corriger.</p></div>
     <div><h4>Rôle de l'IA</h4><p>L'écriture du code (C#, .NET, serveur HTTP) et l'explication des limites techniques, en suivant mes consignes.</p></div>
   </div>
-  <p class="skills">Compétences mobilisées</p>
-  <ul class="tags skills-tags"><li>Cahier des charges</li><li>Design d'interface</li><li>Tests sur PC, iPhone et iPad</li><li>Raccourcis iOS</li><li>Réseau local</li></ul>
 
   <h3>Comment il marche</h3>
   <ol class="timeline days">
@@ -90,7 +83,7 @@
     <li><b>Un fichier qui s'ouvre tout seul.</b> Cliquer sur la notification « Fichier reçu » ouvre le fichier. Pour qu'un programme envoyé par erreur ne se lance pas, les fichiers exécutables et les scripts sont seulement montrés dans l'Explorateur.</li>
   </ul>
 </main>
-<footer class="wrap narrow"><p><a href="index.html">← Tous les projets</a> · © 2026 Soméan Yoyotte · Tous droits réservés</p></footer>
+<footer class="wrap narrow"><p><a href="index.html">Revenir à l'accueil</a></p><p>© 2026 Soméan Yoyotte. Tous droits réservés.</p></footer>
 <script src="extras.js?v=9"></script>
 </body>
 </html>
