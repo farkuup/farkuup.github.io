@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ambilight maison · Soméan Yoyotte</title>
 <meta name="description" content="Un Ambilight fait maison avec un Raspberry Pi, Hyperion et un bandeau de LED APA102.">
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="style.css?v=19">
 <link rel="stylesheet" href="extras.css?v=6">
 </head>
 <body class="page">
 <main class="wrap narrow">
-  <a class="back" href="index.html">← Tous les projets</a>
-  <p class="kicker">Projet perso · Février à avril 2024 · Terminé</p>
+  <a class="back" href="index.html" aria-label="Retour aux projets" title="Tous les projets">←</a>
+  <p class="kicker">Projet perso, de février à avril 2024, terminé</p>
   <h1>Ambilight maison</h1>
   <p class="lead">Des LED derrière la télé qui reprennent en direct les couleurs de l'image, comme le système Ambilight de Philips. Je l'ai conçu, acheté, câblé et réparé moi-même, pour 63 €.</p>
   <ul class="tags big"><li>Raspberry Pi 3 B+</li><li>Hyperion</li><li>LED APA102</li><li>HDMI</li><li>Linux</li></ul>
@@ -325,9 +325,9 @@
       </svg>
     </div>
     <div class="book-nav">
-      <button class="book-prev" type="button">← Page précédente</button>
+      <button class="book-prev" type="button">Page précédente</button>
       <span class="book-count" id="book-count" aria-live="polite">Couverture</span>
-      <button class="book-next" type="button">Page suivante →</button>
+      <button class="book-next" type="button">Page suivante</button>
     </div>
   </div>
   <script>
@@ -345,7 +345,7 @@
       book.classList.toggle('shut', !moving && !busy && (state===0 || state===BACK));
       count.textContent = state===BACK ? 'Dos du carnet' : labels[state];
       prev.disabled = state===0 || state===BACK; nextBtn.disabled = state===BACK;
-      nextBtn.textContent = state===last ? 'Refermer le carnet' : (state===0 ? 'Ouvrir le carnet →' : 'Page suivante →');
+      nextBtn.textContent = state===last ? 'Refermer le carnet' : (state===0 ? 'Ouvrir le carnet' : 'Page suivante');
       stage.classList.toggle('opened', state>0);
       stage.classList.toggle('reading', state>0 && state<=last && !sideGone);
       if(state>0 && state<=last && !sideGone) drawSide();
