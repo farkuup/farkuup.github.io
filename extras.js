@@ -51,6 +51,7 @@
       'contact     pour lui écrire',
       'qui         qui est Soméan',
       'alternance  ce qu\'il recherche',
+      'cv          ouvre le CV de Soméan',
       'ambilight   allume ou éteint le mode Ambilight',
       'intro       rejoue l\'intro',
       'secrets     les œufs cachés du site',
@@ -85,7 +86,14 @@
     qui: () => 'Soméan Yoyotte, étudiant ingénieur à Sup Galilée.\nIl construit des machines depuis 2013 : robots, LED, code, et un peu de vidéo.',
     alternance: () => 'Soméan cherche une alternance, disponible dès septembre 2027.\nTapez « contact » pour lui écrire.',
     secrets: () => { setTimeout(() => { closeJarvis(); openEggs(); }, 350); return 'Je vous montre les secrets du site.'; },
-    cv: () => 'Le CV arrive bientôt. En attendant, tapez « contact ».',
+    cv: () => {
+      const url = 'docs/CV-Somean-Yoyotte.pdf';
+      window.open(url, '_blank', 'noopener');
+      const f = D.createDocumentFragment();
+      f.appendChild(D.createTextNode('J\'ouvre le CV de Soméan dans un nouvel onglet.\nS\'il ne s\'ouvre pas : '));
+      const a = D.createElement('a'); a.textContent = 'CV de Soméan (PDF)'; a.href = url; a.target = '_blank'; a.rel = 'noopener';
+      f.appendChild(a); return f;
+    },
     ambilight: () => toggleAmbilight() ? 'Ambilight allumé. Retapez « ambilight » pour l\'éteindre.' : 'Ambilight éteint.',
     intro: () => { setTimeout(() => { closeJarvis(); replayIntro(); }, 350); return 'Je relance l\'intro.'; },
     effacer: () => { out.textContent = ''; return null; },
@@ -95,7 +103,7 @@
     merci: () => 'Avec plaisir.',
   };
   const ALIAS = { help: 'aide', '?': 'aide', projet: 'projets', contacts: 'contact', mail: 'contact', email: 'contact', 'qui est someanyoyotte': 'qui', 'qui es-tu': 'jarvis',
-                  dispo: 'alternance', oeufs: 'secrets', œufs: 'secrets', secret: 'secrets', 'easter eggs': 'secrets', clear: 'effacer', cls: 'effacer', exit: 'quitter', fermer: 'quitter', salut: 'bonjour', hello: 'bonjour', coucou: 'bonjour', somean: 'qui', soméan: 'qui' };
+                  dispo: 'alternance', curriculum: 'cv', 'mon cv': 'cv', 'le cv': 'cv', oeufs: 'secrets', œufs: 'secrets', secret: 'secrets', 'easter eggs': 'secrets', clear: 'effacer', cls: 'effacer', exit: 'quitter', fermer: 'quitter', salut: 'bonjour', hello: 'bonjour', coucou: 'bonjour', somean: 'qui', soméan: 'qui' };
   function print(content, cls) {
     const line = D.createElement('div');
     if (cls) line.className = cls;
