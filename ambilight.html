@@ -6,7 +6,7 @@
 <title>Ambilight maison portfolio de Soméan</title>
 <meta name="description" content="Un Ambilight fait maison avec un Raspberry Pi, Hyperion et un bandeau de LED APA102.">
 <link rel="stylesheet" href="style.css?v=20">
-<link rel="stylesheet" href="extras.css?v=6">
+<link rel="stylesheet" href="extras.css?v=7">
 </head>
 <body class="page">
 <main class="wrap narrow">
@@ -56,17 +56,17 @@
     <tr class="total"><td>Mon Ambilight</td><td class="num">63,19 €</td></tr>
   </table>
   <p>Mon montage coûte environ 4 fois moins cher que le kit Govee et 8 fois moins cher que la solution Philips Hue. En échange, il m'a demandé du temps, des recherches et deux réparations.</p>
-  <p class="credit">Prix relevés en octobre 2026 sur les boutiques officielles <a href="https://www.philips-hue.com/fr-fr/p/hue-philips-hue-play-hdmi-sync-box-8k/8719514458666">Philips Hue</a> et <a href="https://eu.govee.com/products/govee-ai-sync-box-kit-2">Govee</a>.</p>
+  <p class="credit">Prix relevés en octobre 2026 sur les boutiques officielles Philips Hue et Govee.</p>
 
   <h2>Le logiciel</h2>
-  <p>J'ai installé <b>HyperBian</b> sur la carte micro SD avec Raspberry Pi Imager, puis réglé Hyperion depuis son interface web, à l'adresse du Raspberry Pi sur le port 8090 : type de LED APA102, nombre de LED, capture USB, 60 images par seconde en 640 × 480 pour plus de fluidité.</p>
+  <p>J'ai installé <b>HyperBian</b> sur la carte micro SD avec Raspberry Pi Imager, puis réglé Hyperion depuis son interface web, à l'adresse du Raspberry Pi sur le port 8090 : type de LED APA102, nombre de LED (126 LED), capture USB, 60 images par seconde en 640 × 480 pour plus de fluidité.</p>
   <figure><img src="images/ambi-hyperion.jpg" alt="Page de mon carnet sur l'installation et le paramétrage d'Hyperion" loading="lazy"><figcaption>Mes notes de paramétrage d'Hyperion.</figcaption></figure>
 
   <h2>Ce qui n'a pas marché, et comment je l'ai réparé</h2>
-  <div class="issues">
-    <div><h3>Les LED n'étaient pas reconnues</h3><p>En théorie tout était bon, en pratique rien ne s'allumait. Après beaucoup de recherches : les câbles de données étaient inversés.</p></div>
-    <div><h3>La moitié du bandeau s'est éteinte</h3><p>Quelques semaines plus tard, seule la moitié des LED répondait. Au voltmètre, j'ai trouvé 2 LED endommagées. Je les ai découpées et remplacées par des connecteurs 4 broches à 1,85 €, au lieu de racheter tout le bandeau.</p></div>
-  </div>
+  <ul class="plain">
+    <li><b>Les LED n'étaient pas reconnues.</b> En théorie tout était bon, en pratique rien ne s'allumait. Après beaucoup de recherches : les câbles de données étaient inversés.</li>
+    <li><b>La moitié du bandeau s'est éteinte.</b> Quelques semaines plus tard, seule la moitié des LED répondait. Au voltmètre, j'ai trouvé 2 LED endommagées. Je les ai découpées et remplacées par des connecteurs 4 broches à 1,85 €, au lieu de racheter tout le bandeau.</li>
+  </ul>
   <figure><img src="images/ambi-leds.jpg" alt="Schéma de câblage du bandeau APA102 sur le Raspberry Pi et notes sur la panne" loading="lazy"><figcaption>Le câblage du bandeau sur le Raspberry Pi, et le diagnostic de la panne.</figcaption></figure>
 
   <h2>Le boîtier en Lego</h2>

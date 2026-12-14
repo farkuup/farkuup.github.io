@@ -6,12 +6,12 @@
 <title>Le Ventileau portfolio de Soméan</title>
 <meta name="description" content="Le Ventileau : un rafraîchisseur d'air adiabatique piloté par Arduino, projet de SI de Terminale pour les Olympiades de SI.">
 <link rel="stylesheet" href="style.css?v=20">
-<link rel="stylesheet" href="extras.css?v=6">
+<link rel="stylesheet" href="extras.css?v=7">
 </head>
 <body class="page">
 <main class="wrap narrow">
   <a class="back" href="index.html" aria-label="Retour aux projets" title="Tous les projets">←</a>
-  <p class="kicker">Projet de SI en terminale (2024-2025), Olympiades de SI, non terminé</p>
+  <p class="kicker">Projet des Olympiades de SI en terminale (2024-2025)</p>
   <h1>Le Ventileau</h1>
   <p class="lead">Une clim écologique qui refroidit l'air en faisant évaporer de l'eau, pilotée par un Arduino. Un projet d'équipe à trois, autour d'une question simple : comment rafraîchir sans réchauffer ?</p>
 
@@ -102,16 +102,11 @@ void loop() {
     <div><h3>Avec le recul</h3><p>En relisant mon code aujourd'hui, j'y vois plusieurs erreurs. La condition <code>if ('dht.readTemperature &gt; 25.00')</code> compare un caractère entre guillemets et non la température, elle est donc toujours vraie. La broche du capteur était aussi déclarée en sortie, et la pompe (moteur B) n'était jamais commandée. Aujourd'hui j'écrirais <code>if (dht.readTemperature() &gt; 25.0)</code> et je piloterais la pompe selon le niveau d'eau.</p></div>
   </div>
 
-  <h2>Les tests prévus</h2>
-  <ul class="plain">
-    <li>Dans une boîte de 1 m³ à 25 °C, faire baisser la température de 5 °C en une heure, puis passer en mode économie.</li>
-    <li>Relever la température toutes les 10 minutes pendant ce test.</li>
-    <li>Rester sous 40 dB de bruit.</li>
-    <li>Mesurer l'effet de la température de l'eau sur le refroidissement.</li>
-  </ul>
+  <h2>Tests</h2>
+  <p>On a pu faire un seul test : dans une boîte de 1 m³ à 25 °C, faire baisser la température de 5 °C en moins d'une heure. <b>Objectif atteint, en moins d'une heure.</b> Les autres tests prévus (rester sous 40 dB de bruit, mesurer l'effet de la température de l'eau) n'ont pas pu être faits.</p>
 
   <h2>Pourquoi il n'est pas fini</h2>
-  <p>Beaucoup de séances de SI sont tombées sur des jours fériés. On a eu le temps de concevoir le système, de mesurer le moteur et de faire tourner l'électronique, mais pas d'assembler le prototype complet ni de faire les tests. Ce projet m'a appris à écrire un cahier des charges, à modéliser un système en SysML et à mesurer avant de dimensionner.</p>
+  <p>Beaucoup de séances de SI sont tombées sur des jours fériés. On a eu le temps de concevoir le système, de mesurer le moteur et de faire tourner l'électronique, et de faire le test de la boîte, mais pas de finir le prototype ni de faire les autres tests. Ce projet m'a appris à écrire un cahier des charges, à modéliser un système en SysML et à mesurer avant de dimensionner.</p>
 </main>
 <footer class="wrap narrow"><p><a href="index.html">Revenir à l'accueil</a></p><p>© 2026 Soméan Yoyotte. Tous droits réservés.</p></footer>
 <script src="extras.js?v=9"></script>
