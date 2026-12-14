@@ -28,12 +28,13 @@
 .timeline.ink li.lit > span, .timeline.ink li.lit > p, .timeline.ink li.lit > div { opacity: 1; transform: none; }
 
 /* Mode Ambilight */
-.ambi-glow { position: fixed; inset: -80px; z-index: 38; pointer-events: none; opacity: 0; transition: opacity 1.2s ease;
+.ambi-glow { position: fixed; inset: -80px; z-index: 38; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity 1.2s ease, visibility 0s linear 1.2s;
   background: conic-gradient(from 0deg, #ff2bd6, #3d5bff, #00d9ff, #6dff5a, #ffd23d, #ff4a3d, #ff2bd6);
   -webkit-mask: linear-gradient(to right, #000 0, transparent 120px, transparent calc(100% - 120px), #000 100%), linear-gradient(to bottom, #000 0, transparent 120px, transparent calc(100% - 120px), #000 100%);
   mask: linear-gradient(to right, #000 0, transparent 120px, transparent calc(100% - 120px), #000 100%), linear-gradient(to bottom, #000 0, transparent 120px, transparent calc(100% - 120px), #000 100%);
-  filter: blur(40px); animation: ambiHue 9s linear infinite; }
-html.ambilight .ambi-glow { opacity: .9; }
+  filter: blur(40px); }
+/* L'animation ne tourne que quand le mode est allumé : sinon ce calque flou plein écran se redessinait en permanence, et faisait ramer le site. */
+html.ambilight .ambi-glow { opacity: .9; visibility: visible; transition: opacity 1.2s ease; animation: ambiHue 9s linear infinite; }
 @keyframes ambiHue { to { filter: blur(40px) hue-rotate(360deg); } }
 .toast { position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); z-index: 90; transform: translate(-50%, 12px); max-width: calc(100vw - 32px); padding: 9px 16px; border-radius: 999px; background: var(--fg); color: var(--bg); font-size: 14px; opacity: 0; transition: opacity .3s ease, transform .3s ease; pointer-events: none; text-align: center; }
 .toast.on { opacity: 1; transform: translate(-50%, 0); }
