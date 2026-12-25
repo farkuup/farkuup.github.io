@@ -109,13 +109,13 @@
       <tr><th>N°</th><th>Exigences</th><th>Valeurs mesurables</th><th>Critères de validation</th></tr>
       <tr><td>E1</td><td>Être capable de soulever un objet</td><td>Charge utile de 350g minimum (tasse, canette remplie)</td><td>Soulever une canette pleine bras tendu (22 cm), la tenir 10 s sans décrocher ni que le bras ne descende. 10 essais, 10 réussis.</td></tr>
       <tr><td>E2</td><td>Nombre d’axes</td><td>6 axes : 5 articulations (base, épaule, coude, poignet haut/bas, rotation poignet) + pince</td><td>Vérifier qu’il tourne sur toute sa plage</td></tr>
-      <tr><td>E3</td><td>Attraper et déplacer des objets</td><td>Pinces trois doigts (ouverture d’au moins 7cm : diamètre d’une canette 6,6cm)</td><td>Mesurer l’ouverture au pied à coulisse. Déplacer la canette d’un point A à un point B distants de 20 cm : 9 réussites sur 10.</td></tr>
+      <tr><td>E3</td><td>Attraper et déplacer des objets</td><td>Pince trois doigts (ouverture d’au moins 7cm : diamètre d’une canette 6,6cm)</td><td>Mesurer l’ouverture au pied à coulisse. Déplacer la canette d’un point A à un point B distants de 20 cm : 9 réussites sur 10.</td></tr>
       <tr><td>E4</td><td>Portée</td><td>Environ 22cm (épaule-coude 12 cm + avant-bras 10cm)</td><td>Mesurer la distance entre l’axe et le bout de la pince le bras tendu</td></tr>
-      <tr><td>E5</td><td>Faible coût</td><td>-100€ au total</td><td></td></tr>
+      <tr><td>E5</td><td>Faible coût</td><td>-100€ au total</td><td>Prix total des achats</td></tr>
       <tr><td>E6</td><td>Interface de communication</td><td>Commander le bras depuis une page Web (ESP32 en Wifi)</td><td>Depuis mon téléphone, mon ordinateur. Temps de réponse &lt;0,5s</td></tr>
       <tr><td>E7</td><td>Alimentation</td><td>Secteur 230V vers bloc 5 à 6V, 10A minimum</td><td>Mesurer au multimètre la tension aux bornes des servos pendant les mouvements (E1)</td></tr>
       <tr><td>E8</td><td>Dimensions</td><td>Base de 10×10 cm au maximum (tient sur le bureau sans prendre trop de place)<br><i>PS : Pour réduire l’espace je pense opter pour un serre-joint.</i></td><td>Pendant E1, ne constater aucun tremblement. La base ne doit pas bouger.</td></tr>
-      <tr><td>E9</td><td>Précision</td><td>±1 cm</td><td></td></tr>
+      <tr><td>E9</td><td>Précision</td><td>±1 cm</td><td>10 retours au même point, écart maximal ≤ 1 cm</td></tr>
       <tr><td>E10</td><td>Motorisation / couples suffisants</td><td><i>ref. Choix des matériaux</i></td><td>Aucun servo ne doit forcer (bruit, tremblement, chauffe)</td></tr>
       <tr><td>E11</td><td>Sécurité</td><td>Bouton d’arrêt d’urgence<br>Limite d’angle</td><td>Après avoir appuyé le bras s’arrête &lt;1s</td></tr>
   </table></div>
@@ -127,24 +127,24 @@
       <tr><td>A2</td><td>Reconnaître des objets (gommes, stylo, Raspberry, etc.)</td><td>Caméra embarquée, une dizaine d’objets reconnus</td><td>+80% de réussite (sur 20 essais)</td></tr>
       <tr><td>A3</td><td>Comprendre les ordres et les interpréter</td><td>Commandes à la voix. API ? Micro intégrée ? Via l’interface ?</td><td>10 ordres simples bien exécutés</td></tr>
       <tr><td>A4</td><td>Proposer des solutions, des initiatives</td><td></td><td></td></tr>
-      <tr><td>A5</td><td>Dessiner, la pince tient un stylo.</td><td></td><td>Dessiner une maison sans rature et sans dépasser</td></tr>
+      <tr><td>A5</td><td>Dessiner, la pince tient un stylo.</td><td></td><td>Dessiner une maison sans rature et sans dépasser (±2 mm)</td></tr>
     </table></div>
   </details>
 
   <h2>Choix des matériaux</h2>
   <h3>Servomoteurs</h3>
-  <p>Une canette pèse environ 350 g ; avec la pince, j'arrondis à 0,5 kg. Bras tendu à 22 cm, l'épaule doit tenir un couple d'environ :</p>
-  <p class="math"><math display="block"><mi>C</mi><mo>=</mo><mi>m</mi><mo>·</mo><mi>L</mi><mo>=</mo><mn>0,5</mn><mtext>&#8239;kg</mtext><mo>×</mo><mn>22</mn><mtext>&#8239;cm</mtext><mo>≈</mo><mn>11</mn><mtext>&#8239;kg·cm</mtext></math></p>
-  <p>Je double cette valeur pour garder de la marge. Pour l'épaule, qui porte tout le bras, j'ai retenu un <b>DS3225</b> de 25 kg·cm, soit plus de deux fois le besoin, pour 14 à 18 €. Pour les autres articulations, moins chargées, des <b>MG996R</b> (10 à 11 kg·cm) suffisent, et ce sont les moins chers (3,3 €), et j'en prends un de rechange car leur qualité est variable.</p>
+  <p>Une canette pèse environ 350 g ; avec la pince, j'arrondis à 0,5 kg. Pour le coude, le bras de levier est de 10 cm :</p>
+  <p class="math"><math display="block"><mi>C</mi><mo>=</mo><mi>m</mi><mo>·</mo><mi>L</mi><mo>=</mo><mn>0,5</mn><mtext>&#8239;kg</mtext><mo>×</mo><mn>10</mn><mtext>&#8239;cm</mtext><mo>=</mo><mn>5</mn><mtext>&#8239;kg·cm</mtext></math></p>
+  <p>Je double cette valeur pour garder de la marge, donc des <b>MG996R</b> (10 à 13 kg·cm, 3,3 €) suffisent. J'en prends un de rechange car leur qualité est variable. L'épaule porte tout le bras, à 22 cm, et doit donc tenir 22 kg·cm avec la marge. J'ai choisi un <b>DS3225 Coreless</b> de 25 kg·cm (environ 30 €). Il est plus rapide et plus doux qu'un servo à noyau de fer, sans coûter autant qu'un brushless (à partir de 50 €).</p>
 
   <h3>Cerveau</h3>
-  <p>Le bras est piloté par un <b>ESP32</b> : Wi-Fi et Bluetooth intégrés, plus de puissance qu'un Arduino Uno, et un prix de quelques euros. Il passe par un driver <b>PCA9685</b>, qui génère les signaux des six servos pendant que l'ESP32 gère le Wi-Fi. Cela évite les tremblements, réduit le nombre de fils et laisse 16 ports pour ajouter des axes plus tard.</p>
+  <p>Le travail est réparti sur deux <b>ESP32</b> : l'un gère les capteurs et la pince, l'autre pilote les servos à travers un driver <b>PCA9685</b>. Ce driver évite les tremblements, réduit les fils de commande de 6 à 2 et laisse 16 ports pour ajouter des axes. Il est en 12 bits, soit environ 0,44° par pas. Au bout du bras, ça donne 1,7 mm, bien sous les ±1 cm demandés.</p>
 
   <h3>Alimentation</h3>
-  <p>Les servos tirent leur courant sur le PCA9685, pas sur l'ESP32, qui redémarrerait dès qu'un servo force. En estimant le courant de chaque servo selon sa charge, j'arrive à environ <b>6,5 A</b> dans le pire cas, bras tendu avec la canette. J'ai donc choisi une alimentation <b>6 V / 10 A</b>, utilisée à 65 % de sa capacité. 6 V, c'est le meilleur compromis entre la plage des servos (jusqu'à 6,8 V), leur couple qui augmente avec la tension, et le PCA9685, recommandé jusqu'à 6 V.</p>
+  <p>Les servos tirent leur courant sur le PCA9685, pas sur l'ESP32, qui redémarrerait dès qu'un servo force. En estimant le courant de chaque servo selon sa charge, j'arrive à environ <b>5,6 A</b> dans le pire cas, bras tendu avec la canette. J'ai donc choisi une alimentation <b>6 V / 10 A</b>, utilisée à 56 % de sa capacité. 6 V, c'est le meilleur compromis entre la plage des servos (jusqu'à 6,8 V), leur couple qui augmente avec la tension, et le PCA9685, recommandé jusqu'à 6 V.</p>
 
   <h2>Le budget</h2>
-  <p>Environ 94 € de composants : servos, ESP32, driver, alimentation, bouton d'arrêt d'urgence et câblage. Le détail, avec les photos de chaque pièce, est dans le <a href="docs/Rapport-Zobray.pdf">rapport complet</a>.</p>
+  <p>93,85 € de composants : servos, deux ESP32, driver, alimentation, bouton d'arrêt d'urgence et câblage. Le détail est dans le <a href="docs/Rapport-Zobray.pdf">rapport complet</a>.</p>
 
   <h2>Où j'en suis</h2>
   <ol class="timeline etapes">
