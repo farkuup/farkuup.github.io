@@ -68,6 +68,8 @@
   .timeline.etapes li.fait::before { background: var(--fg); }
   .timeline.etapes li.futur::before { background: var(--bg); border: 2px solid var(--line); }
   .timeline.etapes li.futur p { color: var(--muted); }
+  .timeline.etapes li.encours::before { background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent); }
+  .timeline .encours-tag { color: var(--accent); font-weight: 600; }
   h3 { font-size: 18px; margin: 26px 0 6px; letter-spacing: -.01em; }
   .math { text-align: center; margin: 18px 0; font-size: 20px; }
   .math math { font-size: 1.15em; }
@@ -150,7 +152,7 @@
   <ol class="timeline etapes">
     <li class="fait"><p><b>Cahier des charges</b> : 11 exigences mesurables.</p></li>
     <li class="fait"><p><b>Choix des composants</b> : servos, ESP32, driver, alimentation.</p></li>
-    <li class="futur"><p><b>Conception 3D</b> des pièces, puis impression au Fablab.</p></li>
+    <li class="encours"><p><b>Conception 3D</b> des pièces, puis impression au Fablab. <span class="encours-tag">(en cours)</span></p></li>
     <li class="futur"><p><b>Montage et tests</b> : la canette tenue 10 s, bras tendu.</p></li>
     <li class="futur"><p><b>Et ensuite</b> : jouer aux échecs, dessiner, reconnaître des objets, rejoindre Jarvis.</p></li>
   </ol>
