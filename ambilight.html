@@ -18,7 +18,7 @@
   <figure><video src="videos/ambilight.mp4" poster="images/ambi-video-cover.jpg" controls muted playsinline preload="metadata"></video><figcaption>L'Ambilight en marche : les LED suivent les couleurs des bords de l'image.</figcaption></figure>
 
   <h2>Le principe</h2>
-  <p>Le signal HDMI de la console passe par un <b>splitter</b> : une sortie va à la télé, l'autre à une <b>carte d'acquisition</b> branchée en USB sur le Raspberry Pi. Le logiciel <b>Hyperion</b> analyse les bords de l'image et envoie la bonne couleur à chaque LED du bandeau collé derrière la télé.</p>
+  <p>Le signal HDMI de la console passe par un <b>splitter</b>, qui l'envoie à la fois à la télé et à une <b>carte d'acquisition</b> branchée en USB sur le Raspberry Pi. Le logiciel <b>Hyperion</b> analyse les bords de l'image et envoie la bonne couleur à chaque LED du bandeau collé derrière la télé.</p>
   <figure><img src="images/ambi-plan.jpg" alt="Plan du montage dessiné dans mon carnet : console, splitter, carte d'acquisition, Raspberry Pi, télé et alimentation" loading="lazy"><figcaption>Le plan du montage, dans mon carnet.</figcaption></figure>
 
   <h2>Choisir les LED</h2>
@@ -55,7 +55,7 @@
     <tr><td>Govee AI Sync Box Kit 2 (boîtier et bandeau)</td><td class="num">239,99 €</td></tr>
     <tr class="total"><td>Mon Ambilight</td><td class="num">63,19 €</td></tr>
   </table>
-  <p>Mon montage coûte environ 4 fois moins cher que le kit Govee et 8 fois moins cher que la solution Philips Hue. En échange, il m'a demandé du temps, des recherches et deux réparations.</p>
+  <p>Mon montage coûte environ 4 fois moins cher que le kit Govee et 8 fois moins cher que la solution Philips Hue. En échange, il m'a demandé du temps, et deux LED grillées à remplacer.</p>
   <p class="credit">Prix relevés en octobre 2026 sur les boutiques officielles Philips Hue et Govee.</p>
 
   <h2>Le logiciel</h2>
@@ -64,13 +64,13 @@
 
   <h2>Ce qui n'a pas marché, et comment je l'ai réparé</h2>
   <ul class="plain">
-    <li><b>Les LED n'étaient pas reconnues.</b> En théorie tout était bon, en pratique rien ne s'allumait. Après beaucoup de recherches : les câbles de données étaient inversés.</li>
+    <li><b>Les LED n'étaient pas reconnues.</b> Tout était branché, mais rien ne s'allumait. Après beaucoup de recherches, j'ai compris que les câbles de données étaient inversés.</li>
     <li><b>La moitié du bandeau s'est éteinte.</b> Quelques semaines plus tard, seule la moitié des LED répondait. Au voltmètre, j'ai trouvé 2 LED endommagées. Je les ai découpées et remplacées par des connecteurs 4 broches à 1,85 €, au lieu de racheter tout le bandeau.</li>
   </ul>
   <figure><img src="images/ambi-leds.jpg" alt="Schéma de câblage du bandeau APA102 sur le Raspberry Pi et notes sur la panne" loading="lazy"><figcaption>Le câblage du bandeau sur le Raspberry Pi, et le diagnostic de la panne.</figcaption></figure>
 
   <h2>Le boîtier en Lego</h2>
-  <p>Les cartes étaient à nu, il fallait les protéger. J'ai comparé trois options : un boîtier imprimé en 3D (sur mesure, mais je n'ai pas d'imprimante), un boîtier acheté (simple, mais pas adapté à mes cartes) ou un boîtier en <b>Lego</b>. J'ai choisi les Lego : j'en avais déjà, et je pouvais le construire sur mesure à partir des dimensions de chaque carte. Il est fixé au mur, derrière la télé.</p>
+  <p>Les cartes étaient à nu, il fallait les protéger. J'ai comparé trois options : un boîtier imprimé en 3D (sur mesure, mais je n'ai pas d'imprimante), un boîtier acheté (simple, mais pas adapté à mes cartes) ou un boîtier en <b>Lego</b>. J'ai choisi les Lego, car j'en avais déjà et je pouvais le construire sur mesure à partir des dimensions de chaque carte. Il est fixé au mur, derrière la télé.</p>
   <div class="gallery">
     <figure><img src="images/ambi-boitier-ouvert.jpg" alt="Boîtier en Lego ouvert : carte d'acquisition HDMI, splitter et Raspberry Pi rangés à l'intérieur" loading="lazy"><figcaption>Ouvert : la carte d'acquisition, le splitter et le Raspberry Pi.</figcaption></figure>
     <figure><img src="images/ambi-boitier-ferme.jpg" alt="Boîtier en Lego fermé par des plaques grises, fixé au mur" loading="lazy"><figcaption>Fermé, fixé au mur.</figcaption></figure>

@@ -294,7 +294,7 @@
 
   /* ---------- Intro ---------- */
   const FONTS = [['Reenie Beanie', 250], ['Gochi Hand', 100], ['Monoton', 100]];
-  const LOOP = ['Instrument Serif', 'Abril Fatface', 'Michroma', 'Anton', 'Rubik Glitch', 'Gochi Hand',
+  const LOOP = ['Abril Fatface', 'Michroma', 'Anton', 'Rubik Glitch', 'Gochi Hand',
                 'Playfair Display', 'Orbitron', 'Monoton', 'BH', 'Major Mono Display', 'Herr Von Muellerhoff',
                 'Fredoka', 'Abril Fatface', 'Gluten', 'Reenie Beanie', 'Pixelify Sans'], TOURS = 2;
 
@@ -491,7 +491,7 @@
   }
 
   /* ---------- « portfolio » change de police à chaque retour sur l'accueil ---------- */
-  const LOGO_FONTS = ['Herr Von Muellerhoff', 'Instrument Serif', 'Abril Fatface', 'Playfair Display',
+  const LOGO_FONTS = ['Herr Von Muellerhoff', 'Abril Fatface', 'Playfair Display',
                       'Gochi Hand', 'Reenie Beanie', 'Fredoka', 'Gluten', 'Pixelify Sans'];
   function setLogoFont(fam) {
     logo.style.fontFamily = `"${fam}", cursive`;

@@ -20,7 +20,7 @@
   <p class="lead">Une application en C pour suivre mes notes et calculer mes moyennes, avec une interface web accessible sur smartphone.</p>
 
   <h2>Introduction</h2>
-  <p>Au cours de ma première année de CP2I, nos notes de DS, TP, khôlles, etc. nous étaient transmises par mail : c'était compliqué à gérer et à consulter. J'avais donc fait un tableur qui les répertoriait toutes. Sauf que c'était fastidieux, pas très esthétique, et surtout faux : une case sans note comptait comme un zéro. J'avais donc parfois des moyennes à 6 alors que j'avais bien plus.</p>
+  <p>Au cours de ma première année de CP2I, nos notes de DS, TP, khôlles, etc. nous étaient transmises par mail, ce qui était compliqué à gérer et à consulter. J'avais donc fait un tableur qui les répertoriait toutes. Sauf que c'était fastidieux, pas très esthétique, et surtout faux car une case sans note comptait comme un zéro. J'avais donc parfois des moyennes à 6 alors que j'avais bien plus.</p>
   <figure><img src="images/sonote-tableur.png" alt="Ancien tableur de notes du semestre 2 : notes de DST, CC, TP et khôlles par matière, avec les moyennes en couleur" loading="lazy"><figcaption>Mon ancien tableur de notes : les cases vides y comptaient comme des zéros.</figcaption></figure>
   <p>C'est ainsi qu'est né <i>Sonote</i>, une application de suivi et de calcul de moyennes développée en C, avec une interface web accessible sur smartphone. Elle enregistre les notes selon leur type (DS, TP, khôlle, contrôle continu…), puis calcule automatiquement les moyennes par matière, par unité d'enseignement (UE) et sur le semestre.</p>
 
@@ -36,7 +36,7 @@
   <p>Puis je les ai traduits en formules :</p>
   <p class="math"><math display="block"><msub><mi>M</mi><mtext>matière</mtext></msub><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>c</mi><mi>i</mi></msub><msub><mi>n</mi><mi>i</mi></msub></mrow><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>c</mi><mi>i</mi></msub></mrow></mfrac></math></p>
   <p class="math">semestre validé <math><mo>⟺</mo><msub><mi>M</mi><mtext>générale</mtext></msub><mo>⩾</mo><mn>10</mn></math> et toutes les limites atteintes</p>
-  <p>S'ensuivent de longues heures de code sur console : calculs, alertes, sauvegarde dans un fichier, saisie robuste, etc. Puis j'ai séparé le moteur de l'affichage : le calcul ne contient plus aucun affichage, il peut donc être réutilisé ailleurs. Enfin, le passage au web : compilation du moteur en WebAssembly et page pour mobile.</p>
+  <p>S'ensuivent de longues heures de code sur console : calculs, alertes, sauvegarde dans un fichier, saisie robuste, etc. Puis j'ai séparé le moteur de l'affichage, pour que le calcul puisse être réutilisé ailleurs. Enfin, je suis passé au web en compilant le moteur en WebAssembly, avec une page pour mobile.</p>
 
   <h2>L'application</h2>
   <p>Sur mon iPhone : la moyenne générale en haut, un formulaire pour ajouter une note, puis le détail par UE et par matière. L'interface suit le thème du téléphone.</p>
@@ -49,7 +49,7 @@
 
   <h2>Architecture</h2>
   <figure><picture><source srcset="images/sonote-architecture-sombre.jpg" media="(prefers-color-scheme: dark)"><img src="images/sonote-architecture-clair.jpg" alt="Schéma : la page web appelle le pont (pont.c) avec des nombres et des adresses de textes ; le pont et la console appellent le moteur de calcul (moteur.c), qui lit structure.txt et notes.txt" loading="lazy"></picture><figcaption>Schéma fait à la main sur l'iPad.</figcaption></figure>
-  <p><b>L'idée :</b> un seul cerveau (le moteur en C), deux interfaces (la console et le web). Le moteur ne fait ni saisie ni affichage : il renvoie uniquement des valeurs ou des codes d'erreur.</p>
+  <p><b>L'idée :</b> un seul cerveau (le moteur en C), deux interfaces (la console et le web). Le moteur ne fait ni saisie ni affichage, il renvoie uniquement des valeurs ou des codes d'erreur.</p>
 
   <h2>Les points techniques dont je suis fier</h2>
   <ul class="plain">
@@ -78,7 +78,7 @@
     <li>Les bases de WebAssembly et du dialogue entre JavaScript et C.</li>
   </ul>
 
-  <h2>Seul, et avec l'IA</h2>
+  <h2>Ma part et celle de l'IA</h2>
   <p>J'ai écrit seul, de A à Z, la version console (calculs, limites, sauvegarde, saisie), avec l'aide de quelques ressources citées en bas de page (vidéos, articles, forums, sites, manuels).</p>
   <p>Je me dois cependant d'être transparent : pour la partie web, l'IA m'a beaucoup épaulé. N'y connaissant rien, je lui ai demandé de m'expliquer comment fonctionnaient le pont WebAssembly et la page web. J'ai relu et compris chaque partie du code.</p>
 

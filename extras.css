@@ -1,12 +1,7 @@
 /* Petits plus du site (Ambilight, Jarvis, œuf, frise, bras, vidéo) */
 @font-face { font-family: 'Anton'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/anton.woff2) format('woff2'); }
-:root { --term-bg: #0b1016; --term-fg: #cfe9f5; --term-accent: #4dd0ff; --dispo: #1f9d55; }
-@media (prefers-color-scheme: dark) { :root { --dispo: #3ccf7a; } }
+:root { --term-bg: #0b1016; --term-fg: #cfe9f5; --term-accent: #4dd0ff; }
 
-/* Disponibilité */
-.pres .dispo { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 6px 14px; white-space: nowrap; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; font-weight: 600; letter-spacing: .01em; }
-.pres .dispo i { width: 8px; height: 8px; border-radius: 50%; background: var(--dispo); box-shadow: 0 0 0 0 var(--dispo); animation: dispoPulse 2s ease-out infinite; }
-@keyframes dispoPulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--dispo) 55%, transparent); } 100% { box-shadow: 0 0 0 9px transparent; } }
 
 /* Vidéo au survol */
 .thumb.has-vid { position: relative; }
@@ -98,4 +93,3 @@ dialog.eggs::backdrop { background: rgba(0,0,0,.45); }
 .eggs-go:hover { border-color: var(--fg); text-decoration: none; }
 @media (max-width: 520px) { .eggs li { flex-direction: column; align-items: flex-start; gap: 8px; } }
 .eggs .keys { display: flex; flex-wrap: wrap; gap: 3px; margin: 5px 0 6px; }
-@media (max-width: 420px) { .pres .dispo { font-size: 13px; gap: 7px; padding: 6px 12px; } }

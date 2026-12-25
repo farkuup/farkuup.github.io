@@ -16,8 +16,6 @@ with Reserved Font Names "Gochi" and "Gochi Hand"
 Copyright (c) 2011 Alejandro Paul (sudtipos@sudtipos.com), 
 with Reserved Font Name "Herr Von Muellerhoff"
 
-Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif)
-
 Copyright 2018 The Major Mono Project Authors (https://github.com/googlefonts/majormono)
 
 Copyright 2011 The Michroma Project Authors (https://github.com/googlefonts/Michroma-font)

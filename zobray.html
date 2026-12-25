@@ -78,7 +78,7 @@
   <a class="back" href="index.html" aria-label="Retour aux projets" title="Tous les projets">←</a>
   <p class="kicker">Projet perso de 2026, en cours</p>
   <h1><i>Zobray</i></h1>
-  <p class="lead">Un bras robotique de bureau à 6 axes, inspiré de DUM-E, le bras qui assiste Tony Stark dans <i>Iron Man</i>. Son nom vient du <span class="madras">créole</span> : « squelette ».</p>
+  <p class="lead">Un bras robotique de bureau à 6 axes, inspiré de DUM-E, le bras qui assiste Tony Stark dans <i>Iron Man</i>. Son nom vient du <span class="madras">créole</span> « squelette ».</p>
 
   <a class="rapport" href="docs/Rapport-Zobray.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.2 1h8.6L20 6.2v15.3a1.5 1.5 0 0 1-1.5 1.5H6.2a1.5 1.5 0 0 1-1.5-1.5v-19A1.5 1.5 0 0 1 6.2 1z"/><path d="M14.6 1.2v4.3a.8.8 0 0 0 .8.8h4.4M8 11h8.6M8 14.6h8.6M8 18.2h5.6" fill="none" stroke="var(--card)" stroke-width="1.4" stroke-linecap="round"/></svg><span><span class="t">Lien vers le rapport complet</span><span class="s">PDF (6 pages)</span></span></a>
 
@@ -98,7 +98,7 @@
 
 
   <h2>L'idée</h2>
-  <p>Dans la fiction, DUM-E réagit, prend des initiatives et aide Stark dans ses créations. Les estimations de son coût tournent autour de 150 000 € : je veux en faire une version réduite et abordable.</p>
+  <p>Dans la fiction, DUM-E réagit, prend des initiatives et aide Stark dans ses créations. Les estimations de son coût tournent autour de 150 000 €. Je veux en faire une version réduite et abordable.</p>
   <p>Les IA nous assistent déjà au quotidien, mais elles restent dans le virtuel. Je veux un assistant physique, posé sur mon bureau, capable d'attraper, soulever et déplacer des objets. À terme, il pourrait m'apporter des composants, jouer aux échecs, dessiner, et rejoindre mon projet Jarvis.</p>
 
   <h2>Pourquoi ne pas acheter un kit ?</h2>
@@ -135,7 +135,7 @@
   <h3>Servomoteurs</h3>
   <p>Une canette pèse environ 350 g ; avec la pince, j'arrondis à 0,5 kg. Bras tendu à 22 cm, l'épaule doit tenir un couple d'environ :</p>
   <p class="math"><math display="block"><mi>C</mi><mo>=</mo><mi>m</mi><mo>·</mo><mi>L</mi><mo>=</mo><mn>0,5</mn><mtext>&#8239;kg</mtext><mo>×</mo><mn>22</mn><mtext>&#8239;cm</mtext><mo>≈</mo><mn>11</mn><mtext>&#8239;kg·cm</mtext></math></p>
-  <p>Je double cette valeur pour garder de la marge. Pour l'épaule, qui porte tout le bras, j'ai retenu un <b>DS3225</b> : 25 kg·cm, soit plus de deux fois le besoin, pour 14 à 18 €. Pour les autres articulations, moins chargées, des <b>MG996R</b> (10 à 11 kg·cm) suffisent : ce sont les moins chers (3,3 €), et j'en prends un de rechange car leur qualité est variable.</p>
+  <p>Je double cette valeur pour garder de la marge. Pour l'épaule, qui porte tout le bras, j'ai retenu un <b>DS3225</b> de 25 kg·cm, soit plus de deux fois le besoin, pour 14 à 18 €. Pour les autres articulations, moins chargées, des <b>MG996R</b> (10 à 11 kg·cm) suffisent, et ce sont les moins chers (3,3 €), et j'en prends un de rechange car leur qualité est variable.</p>
 
   <h3>Cerveau</h3>
   <p>Le bras est piloté par un <b>ESP32</b> : Wi-Fi et Bluetooth intégrés, plus de puissance qu'un Arduino Uno, et un prix de quelques euros. Il passe par un driver <b>PCA9685</b>, qui génère les signaux des six servos pendant que l'ESP32 gère le Wi-Fi. Cela évite les tremblements, réduit le nombre de fils et laisse 16 ports pour ajouter des axes plus tard.</p>
