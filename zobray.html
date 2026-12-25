@@ -71,6 +71,20 @@
   h3 { font-size: 18px; margin: 26px 0 6px; letter-spacing: -.01em; }
   .math { text-align: center; margin: 18px 0; font-size: 20px; }
   .math math { font-size: 1.15em; }
+  .album { position: relative; margin: 14px 0 0; }
+  .album-piste { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 15%; scrollbar-width: none; }
+  .album-piste::-webkit-scrollbar { display: none; }
+  .album-photo { flex: 0 0 70%; margin: 0; scroll-snap-align: center; cursor: pointer; transition: transform .3s ease, opacity .3s ease; transform: scale(.86); opacity: .55; }
+  .album-photo.actif { transform: none; opacity: 1; cursor: default; }
+  .album-photo img { width: 100%; height: auto; max-height: none; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); display: block; }
+  .album-photo figcaption { margin-top: 10px; text-align: center; font-size: 15px; color: var(--muted); visibility: hidden; }
+  .album-photo.actif figcaption { visibility: visible; }
+  .album-fleche { position: absolute; top: calc(var(--milieu, 40%) - 20px); width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 50%; background: var(--bg); color: var(--fg); font-size: 19px; line-height: 1; cursor: pointer; display: grid; place-items: center; z-index: 2; }
+  .album-fleche:disabled { opacity: .3; cursor: default; }
+  .album-prec { left: calc(15% - 20px); }
+  .album-suiv { right: calc(15% - 20px); }
+  @media (max-width: 560px) { .album-piste { padding: 0 8%; gap: 8px; } .album-photo { flex-basis: 84%; } .album-prec { left: 4px; } .album-suiv { right: 4px; } }
+  @media (prefers-reduced-motion: reduce) { .album-photo { transition: none; } }
 </style>
 </head>
 <body class="page">
@@ -154,6 +168,18 @@
     <li class="futur"><p><b>Montage et tests</b> : la canette tenue 10 s, bras tendu.</p></li>
     <li class="futur"><p><b>Et ensuite</b> : jouer aux échecs, dessiner, reconnaître des objets, rejoindre Jarvis.</p></li>
   </ol>
+  <h2>Photos</h2>
+  <p>Je n'ai pas encore de vraies photos. En attendant, voici un rendu fait avec l'IA de ce que je veux construire.</p>
+  <section class="album" aria-label="Album photo du bras">
+    <div class="album-piste">
+      <figure class="album-photo"><img src="images/zobray-rendu-1-ensemble.jpg" alt="Rendu du bras Zobray en perspective : bras à 6 axes transparent, servos et cartes électroniques visibles, posé sur une base carrée" loading="lazy" width="1200" height="900"><figcaption>Vue d'ensemble du bras que je vise.</figcaption></figure>
+      <figure class="album-photo"><img src="images/zobray-rendu-2-profil.jpg" alt="Rendu de profil du bras avec des lignes de cotes" loading="lazy" width="1200" height="900"><figcaption>Vue de profil, avec les cotes.</figcaption></figure>
+      <figure class="album-photo"><img src="images/zobray-rendu-3-face.jpg" alt="Rendu de face du bras, base, épaule et pince alignées" loading="lazy" width="1200" height="900"><figcaption>Vue de face.</figcaption></figure>
+      <figure class="album-photo"><img src="images/zobray-rendu-4-pince.jpg" alt="Gros plan du rendu sur le poignet et la pince" loading="lazy" width="1200" height="900"><figcaption>Le poignet et la pince.</figcaption></figure>
+    </div>
+    <button class="album-fleche album-prec" type="button" aria-label="Photo précédente">‹</button>
+    <button class="album-fleche album-suiv" type="button" aria-label="Photo suivante">›</button>
+  </section>
 </main>
 <footer class="wrap narrow"><p><a href="index.html">Revenir à l'accueil</a></p><p>© 2026 Soméan Yoyotte. Tous droits réservés.</p></footer>
 <script>
@@ -188,6 +214,30 @@
       toast.classList.add('vu'); clearTimeout(t); t = setTimeout(() => toast.classList.remove('vu'), 1600);
     });
   }
+})();
+</script>
+<script>
+(function () {
+  const album = document.querySelector('.album'); if (!album) return;
+  const piste = album.querySelector('.album-piste'), photos = [...piste.children];
+  const prec = album.querySelector('.album-prec'), suiv = album.querySelector('.album-suiv');
+  const lisse = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  let actif = 0;
+  const aller = i => { const p = photos[i]; if (p) piste.scrollTo({ left: p.offsetLeft - (piste.clientWidth - p.offsetWidth) / 2, behavior: lisse }); };
+  const maj = () => {
+    const milieu = piste.scrollLeft + piste.clientWidth / 2;
+    let best = 0, d = Infinity;
+    photos.forEach((p, i) => { const e = Math.abs(p.offsetLeft + p.offsetWidth / 2 - milieu); if (e < d) { d = e; best = i; } });
+    album.style.setProperty('--milieu', photos[best].querySelector('img').offsetHeight / 2 + 'px');
+    actif = best; photos.forEach((p, i) => p.classList.toggle('actif', i === actif));
+    prec.disabled = actif === 0; suiv.disabled = actif === photos.length - 1;
+  };
+  prec.addEventListener('click', () => aller(actif - 1));
+  suiv.addEventListener('click', () => aller(actif + 1));
+  photos.forEach((p, i) => p.addEventListener('click', () => { if (i !== actif) aller(i); }));
+  album.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') aller(actif - 1); if (e.key === 'ArrowRight') aller(actif + 1); });
+  piste.addEventListener('scroll', () => requestAnimationFrame(maj), { passive: true });
+  addEventListener('resize', maj); maj();
 })();
 </script>
 <script src="extras.js?v=9"></script>
