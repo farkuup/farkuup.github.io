@@ -87,7 +87,7 @@
     alternance: () => 'Soméan cherche une alternance, disponible dès septembre 2027.\nTapez « contact » pour lui écrire.',
     secrets: () => { setTimeout(() => { closeJarvis(); openEggs(); }, 350); return 'Je vous montre les secrets du site.'; },
     cv: () => {
-      const url = 'docs/CV-Somean-Yoyotte.pdf';
+      const url = 'docs/CV-Somean-Yoyotte.pdf?v=20261225';
       window.open(url, '_blank', 'noopener');
       const f = D.createDocumentFragment();
       f.appendChild(D.createTextNode('J\'ouvre le CV de Soméan dans un nouvel onglet.\nS\'il ne s\'ouvre pas : '));
